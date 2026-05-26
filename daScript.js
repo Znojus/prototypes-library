@@ -1,21 +1,19 @@
 const myLibrary = [];
 
-function Book(author, title, pages, year, isRead) {
-    if (!new.target) {
-        throw Error("You must use the 'new' operator to call the constructor");
+class Book {
+    constructor(author, title, pages, year, isRead) {
+        this.author = author;
+        this.title = title;
+        this.pages = pages;
+        this.isRead = isRead;
+        this.year = year;
+        this.id = crypto.randomUUID()
     }
 
-    this.author = author;
-    this.title = title;
-    this.pages = pages;
-    this.isRead = isRead;
-    this.year = year;
-    this.id = crypto.randomUUID()
-}
-
-Book.prototype.toggleRead = function () {
-    console.log(`This book is read, right? ${this.isRead}`);
-    this.isRead = !this.isRead;
+    toggleRead() {
+        console.log(`This book is read, right? ${this.isRead}`);
+        this.isRead = !this.isRead;
+    }
 }
 
 function addBookToLibrary(author, title, pages, year, isRead) {
